@@ -348,7 +348,7 @@ Inside the DBUI drawer: `Enter`/`o` expand or open a table/query, `R` refresh ta
 
 | Key / Command                | Action                                         |
 | :--------------------------- | :--------------------------------------------- |
-| `Space c h`                  | Switch between source and header (`clangd`)    |
+| `g h`                        | Switch between source and header (`clangd`)    |
 | `Space c t`                  | C++ Type Hierarchy                             |
 | `Space c g`                  | `:CMakeGenerate` (`-G Ninja`, links `compile_commands.json`) |
 | `Space c b`                  | `:CMakeBuild`                                  |

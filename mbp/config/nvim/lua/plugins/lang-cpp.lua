@@ -6,7 +6,7 @@ return {
     ft = { "c", "cpp", "objc", "objcpp" },
     opts = {},
     keys = {
-      { "<leader>ch", "<cmd>ClangdSwitchSourceHeader<cr>", ft = { "c", "cpp", "objc", "objcpp" }, desc = "Switch source/header" },
+      { "gh", "<cmd>ClangdSwitchSourceHeader<cr>", ft = { "c", "cpp", "objc", "objcpp" }, desc = "Switch source/header" },
       { "<leader>ct", "<cmd>ClangdTypeHierarchy<cr>", ft = { "c", "cpp", "objc", "objcpp" }, desc = "Type hierarchy" },
     },
   },

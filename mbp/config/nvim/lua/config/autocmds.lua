@@ -152,6 +152,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "<leader>D", vim.lsp.buf.type_definition, bopts("Goto type definition"))
     map("n", "<leader>rn", vim.lsp.buf.rename, bopts("Rename symbol"))
     map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, bopts("Code action"))
+    map("n", "<leader>cl", vim.lsp.codelens.run, bopts("Run code lens"))
     map("n", "gr", function()
       local ok, builtin = pcall(require, "telescope.builtin")
       if ok then

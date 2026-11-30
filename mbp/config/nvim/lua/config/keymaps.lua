@@ -22,7 +22,7 @@ map("n", "<leader>cc", "<Plug>NormalModeSendToTmux", vim.tbl_extend("force", gop
 map("n", "<leader>cr", "<Plug>SetTmuxVars", vim.tbl_extend("force", gopts, { desc = "Set tmux target" }))
 
 -- Remove Neovim 0.11+ default gr* LSP maps so buffer-local `gr` fires immediately
-for _, lhs in ipairs({ "gra", "gri", "grn", "grr", "grt" }) do
+for _, lhs in ipairs({ "gra", "gri", "grn", "grr", "grt", "grx" }) do
 	pcall(vim.keymap.del, "n", lhs)
 end
 pcall(vim.keymap.del, "x", "gra")
