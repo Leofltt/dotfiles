@@ -49,6 +49,7 @@ return {
         desc = "CMake Stop",
       },
       { "<leader>cT", "<cmd>CMakeSelectBuildTarget<cr>", ft = { "c", "cpp", "cmake" }, desc = "CMake Select Target" },
+      { "<leader>cB", "<cmd>CMakeSelectBuildType<cr>", ft = { "c", "cpp", "cmake" }, desc = "CMake Select Build Type" },
     },
   },
 }

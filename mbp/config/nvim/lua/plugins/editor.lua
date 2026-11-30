@@ -224,4 +224,13 @@ return {
       { "<C-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>", desc = "Focus previous split / tmux pane" },
     },
   },
+
+  {
+    "idossha/htop.nvim",
+    cmd = "Htop",
+    keys = {
+      { "<leader>H", "<cmd>Htop<cr>", desc = "Open htop" },
+    },
+    opts = {},
+  },
 }
