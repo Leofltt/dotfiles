@@ -7,8 +7,9 @@ vim.g.tslime_always_current_session = 1
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
--- Python host
-vim.g.python3_host_prog = "/opt/homebrew/bin/python3"
+-- Disable unused language providers
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
 
 -- GUI font
 vim.o.guifont = "JetBrainsMono Nerd Font Mono"
