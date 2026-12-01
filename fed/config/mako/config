@@ -1,0 +1,10 @@
+# ~/.config/mako/config — matches Ghostty, Neovim & Waybar
+
+font=JetBrainsMono Nerd Font Mono 11
+background-color=#000000eb
+text-color=#e0e0e0
+border-color=#debfff
+border-size=1
+border-radius=6
+padding=10
+default-timeout=5000

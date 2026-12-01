@@ -1,0 +1,48 @@
+/* ~/.config/wofi/style.css — matches Ghostty, Neovim & Waybar */
+
+window {
+    margin: 0px;
+    border: 1px solid #383838;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.92);
+    font-family: "JetBrainsMono Nerd Font Mono", monospace;
+    font-size: 13px;
+}
+
+#input {
+    margin: 8px;
+    padding: 6px 10px;
+    border: 1px solid #383838;
+    border-radius: 4px;
+    color: #e0e0e0;
+    background-color: #141414;
+}
+
+#inner-box {
+    margin: 4px 8px 8px 8px;
+    background-color: transparent;
+}
+
+#outer-box {
+    margin: 0px;
+    background-color: transparent;
+}
+
+#scroll {
+    margin: 0px;
+}
+
+#text {
+    margin: 4px 8px;
+    color: #e0e0e0;
+}
+
+#entry:selected {
+    background-color: #282828;
+    border-radius: 4px;
+}
+
+#entry:selected #text {
+    color: #debfff;
+    font-weight: bold;
+}

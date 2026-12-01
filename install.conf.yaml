@@ -94,6 +94,31 @@
       path: fed/gitconfig
       if: '[ "$(uname)" = "Linux" ]'
 
+    ~/.config/cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom:
+      path: fed/config/cosmic/com.system76.CosmicSettings.Shortcuts/v1/custom
+      force: true
+      if: '[ "$(uname)" = "Linux" ]'
+
+    ~/.config/hypr/hyprland.lua:
+      path: fed/config/hypr/hyprland.lua
+      force: true
+      if: '[ "$(uname)" = "Linux" ]'
+
+    ~/.config/waybar/style.css:
+      path: fed/config/waybar/style.css
+      force: true
+      if: '[ "$(uname)" = "Linux" ]'
+
+    ~/.config/wofi/style.css:
+      path: fed/config/wofi/style.css
+      force: true
+      if: '[ "$(uname)" = "Linux" ]'
+
+    ~/.config/mako/config:
+      path: fed/config/mako/config
+      force: true
+      if: '[ "$(uname)" = "Linux" ]'
+
 
 - shell:
     - command: '[ "$(uname)" = "Darwin" ] && command -v aerospace >/dev/null 2>&1 && aerospace reload-config || true'

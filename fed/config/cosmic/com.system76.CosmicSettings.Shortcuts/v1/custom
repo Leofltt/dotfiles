@@ -1,0 +1,14 @@
+{
+    (
+        modifiers: [Super],
+        key: "t",
+    ): Spawn("/home/leofltt/.local/bin/ghostty"),
+    (
+        modifiers: [],
+        key: "XF86MonBrightnessDown",
+    ): System(BrightnessDown),
+    (
+        modifiers: [],
+        key: "XF86MonBrightnessUp",
+    ): System(BrightnessUp),
+}
