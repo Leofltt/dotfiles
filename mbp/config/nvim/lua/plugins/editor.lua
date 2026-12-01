@@ -236,6 +236,15 @@ return {
 
   {
     "numToStr/Comment.nvim",
-    opts = {},
+    opts = {
+      toggler = {
+        line = "gcc",
+        block = "gCC",
+      },
+      opleader = {
+        line = "gc",
+        block = "gC",
+      },
+    },
   },
 }

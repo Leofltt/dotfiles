@@ -31,7 +31,7 @@
 | `zt`      | Put the current line at the top of screen   |
 | `zb`      | Put the current line at the bottom of screen|
 
-### Editing & Built-in Commenting
+### Editing & Commenting (`Comment.nvim`)
 
 | Key       | Action                                        |
 | :-------- | :-------------------------------------------- |
@@ -59,8 +59,8 @@
 | `yy` / `Y`| Yank (copy) current line                      |
 | `p`       | Paste yanked/deleted text *after* cursor      |
 | `P`       | Paste yanked/deleted text *before* cursor     |
-| `gcc`     | Toggle comment on current line (built-in)     |
-| `gc{motion}` / `gc` | Toggle comment over motion or Visual selection |
+| `gcc` / `gCC` | Toggle line / block comment on current line |
+| `gc{motion}` / `gC{motion}` / `gc` / `gC` | Toggle line / block comment over motion or Visual selection (`gC` replaces `gb` so `gb` stays Go back) |
 | `u`       | Undo last change                              |
 | `Ctrl+r`  | Redo last undone change                       |
 | `.`       | Repeat last change                            |
@@ -163,6 +163,7 @@ Treesitter folding is used when available (falling back to LSP `foldingRange`, t
 | `Cmd+/`       | Normal/Visual | Toggle comment (`gcc` / `gc`)              |
 | `Space c c`   | Normal/Visual | Send line or selection to Tmux (`tslime`)  |
 | `Space c r`   | Normal        | Configure `tslime` Tmux target             |
+| `Space H` / `:Htop` | Normal / Command | Open `htop` floating window (`htop.nvim`) |
 
 ### Buffer Tabs: `bufferline.nvim` (`plugins/ui.lua`, `config/keymaps.lua`)
 
@@ -258,6 +259,7 @@ After `gd`: use `gb` / `gB` (or `Ctrl+o` / `Ctrl+i`) to step back/forward in the
 | `Space h r`     | Normal/Visual | Reset hunk                             |
 | `Space h p`     | Normal        | Preview hunk diff                      |
 | `Space h b`     | Normal        | Blame line (full commit)               |
+| `Space h t`     | Normal        | Toggle inline git blame (enabled by default) |
 | `Space h d`     | Normal        | Diff current file against index        |
 | `Space g g` / `:Git` / `:G` | Normal / Command | Open Fugitive Git status (`-`/`s`/`u`/`=`/`cc`/`ca`/`cz`) |
 | `:Gdiffsplit` / `:Gvdiffsplit` | Command | Horizontal / vertical Git diff split |
@@ -356,9 +358,9 @@ Inside the DBUI drawer: `Enter`/`o` expand or open a table/query, `R` refresh ta
 | `Space c d`                  | `:CMakeDebug` (builds & launches `codelldb`)   |
 | `Space c s`                  | Stop running CMake build/target (`:CMakeStopRunner` / `:CMakeStopExecutor`) |
 | `Space c T`                  | `:CMakeSelectBuildTarget`                      |
+| `Space c B` / `:CMakeSelectBuildType` | Switch `Debug` / `Release`                     |
 | `:CMakeSelectCwd [dir]`      | Point CMake to subfolder containing `CMakeLists.txt` |
 | `:CMakeSelectBuildDir [dir]` | Set custom build directory                     |
-| `:CMakeSelectBuildType`      | Switch `Debug` / `Release`                     |
 | `:CMakeSelectLaunchTarget`   | Choose executable to run/debug                 |
 | `:CMakeRunTest` / `:ctest`   | Run CTest (`:ctest` adds `--output-on-failure`) |
 | `:CMakeClean` / `:CMakeSettings` | Clean build / Configure launch args & env  |

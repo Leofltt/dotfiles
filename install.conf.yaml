@@ -6,11 +6,10 @@
 - link:
     # --- Application Configurations ---
 
-    # Ghostty config file
+    # Ghostty config file (shared)
     ~/.config/ghostty/config:
-      path: mbp/config/ghostty/config # Source path relative to repo root
+      path: mbp/config/ghostty/config
       force: true
-      if: '[ "$(uname)" = "Darwin" ] ' # Link on macOS 
 
     # Continue config file
     ~/.continue/config.yaml:
@@ -19,39 +18,33 @@
 
     # --- Shell/Terminal Configurations ---
 
-    # Tmux config file
+    # Tmux config file (shared)
     ~/.tmux.conf:
-      path: mbp/tmux.conf # Source path relative to repo root
-      if: '[ "$(uname)" = "Darwin" ]' 
+      path: mbp/tmux.conf
 
-    # Zsh config file
+    # Zsh config file (macOS)
     ~/.zshrc:
       path: mbp/zshrc # Source path relative to repo root
       if: '[ "$(uname)" = "Darwin" ]' 
 
-    # --- Neovim Configurations ---
+    # --- Neovim Configurations (shared) ---
 
     # Neovim colors directory
-    # This will create a symlink at ~/.config/nvim/colors pointing to
-    # your repo's config/nvim/colors directory.
     ~/.config/nvim/colors:
-      path: mbp/config/nvim/colors # Source path relative to repo root
-      if: '[ "$(uname)" = "Darwin" ]' # Link on macOS
+      path: mbp/config/nvim/colors
 
-    # Neovim lua directory 
+    # Neovim lua directory
     ~/.config/nvim/lua:
-      path: mbp/config/nvim/lua 
-      if: '[ "$(uname)" = "Darwin" ]'
+      path: mbp/config/nvim/lua
 
     # Neovim init.lua file
     ~/.config/nvim/init.lua:
-      path: mbp/config/nvim/init.lua # Source path relative to repo root
-      if: '[ "$(uname)" = "Darwin" ] ' # Link on macOS
+      path: mbp/config/nvim/init.lua
 
-    # Git Config 
+    # Git Config (macOS)
     ~/.gitconfig:
       path: mbp/gitconfig
-      if:  '[ "$(uname)" = "Darwin" ] '
+      if: '[ "$(uname)" = "Darwin" ]'
 
     # Aerospace
     ~/.aerospace.toml:
@@ -90,6 +83,16 @@
     ~/Library/LaunchAgents/com.user.llama-server.plist:
       path: mbp/Library/LaunchAgents/com.user.llama-server.plist
       if: '[ "$(uname)" = "Darwin" ]'
+
+- link:
+    # --- Linux / Fedora Configurations ---
+    ~/.zshrc:
+      path: fed/zshrc
+      if: '[ "$(uname)" = "Linux" ]'
+
+    ~/.gitconfig:
+      path: fed/gitconfig
+      if: '[ "$(uname)" = "Linux" ]'
 
 
 - shell:

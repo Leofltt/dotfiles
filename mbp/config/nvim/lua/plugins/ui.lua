@@ -191,6 +191,12 @@ return {
     "lewis6991/gitsigns.nvim",
     event = { "BufReadPre", "BufNewFile" },
     opts = {
+      current_line_blame = true,
+      current_line_blame_opts = {
+        virt_text = true,
+        virt_text_pos = "eol",
+        delay = 300,
+      },
       on_attach = function(bufnr)
         local gs = require("gitsigns")
         local function map(mode, lhs, rhs, desc)
@@ -225,6 +231,7 @@ return {
         map("n", "<leader>hb", function()
           gs.blame_line({ full = true })
         end, "Blame line")
+        map("n", "<leader>ht", gs.toggle_current_line_blame, "Toggle inline git blame")
         map("n", "<leader>hd", gs.diffthis, "Diff this")
       end,
     },

@@ -1,0 +1,51 @@
+# ~/.zshrc (Fedora)
+
+# Source global definitions (if any in a standard location)
+if [[ -f /etc/zsh/zshrc ]]; then
+    source /etc/zsh/zshrc
+elif [[ -f /etc/zshrc ]]; then
+    source /etc/zshrc
+fi
+
+autoload -U promptinit && promptinit
+
+# ---- Set Custom Prompt ----
+PROMPT='%{%F{#c0c0c0}%}%n@%m:%~%# %{%f%}'
+
+autoload -U compinit && compinit -u
+
+# PATH
+export PATH="$HOME/.local/bin:$HOME/bin:$HOME/.npm-global/bin:$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+[ -d "$HOME/.antigravity/antigravity/bin" ] && export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
+[ -d "$HOME/.antigravity-ide/antigravity-ide/bin" ] && export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
+
+# CMake defaults
+export CMAKE_GENERATOR=Ninja
+export CMAKE_EXPORT_COMPILE_COMMANDS=ON
+
+# devkitpro (3ds stuff)
+export DEVKITPRO="/opt/devkitpro"
+export DEVKITARM="/opt/devkitpro/devkitARM"
+export DEVKITPPC="/opt/devkitpro/devkitPPC"
+
+# Rust / Cargo
+[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
+
+# ghcup (Haskell)
+[ -f "$HOME/.ghcup/env" ] && source "$HOME/.ghcup/env"
+
+# Local secrets / env
+[ -f "$HOME/.local_env" ] && source "$HOME/.local_env"
+
+# fzf
+if command -v fzf >/dev/null 2>&1; then
+    source <(fzf --zsh) 2>/dev/null || { [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh; }
+elif [ -f ~/.fzf.zsh ]; then
+    source ~/.fzf.zsh
+fi
+
+# direnv
+command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
+
+# disable cursor blinking
+echo -e '\e[?12l'

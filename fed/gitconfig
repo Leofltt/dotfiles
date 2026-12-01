@@ -1,0 +1,16 @@
+[user]
+	name = leofltt
+	email = flttleonardo@gmail.com
+[credential "https://huggingface.co"]
+	provider = generic
+[core]
+	autocrlf = input
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[init]
+	defaultBranch = main
+[credential "https://dev.azure.com"]
+	useHttpPath = true
