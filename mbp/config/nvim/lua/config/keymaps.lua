@@ -123,7 +123,7 @@ vim.cmd(
 
 -- Kill AudioComponentRegistrar (interactive terminal for sudo PTY)
 vim.api.nvim_create_user_command("KillAudioComponentRegistrar", function()
-	vim.cmd("botright 10split | terminal sudo killall -9 AudioComponentRegistrar")
+	vim.cmd("botright 10split | terminal sudo killall -9 AudioComponentRegistrar coreaudiod")
 	vim.cmd("startinsert")
 end, { desc = "Kill AudioComponentRegistrar with sudo" })
 

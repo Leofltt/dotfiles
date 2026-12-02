@@ -161,6 +161,38 @@ return {
 				desc = "Watch Word Under Cursor",
 			},
 			{
+				"<leader>dW",
+				function()
+					local session = require("dap").session()
+					if not session then
+						vim.notify("No active debug session", vim.log.levels.WARN)
+						return
+					end
+					local expr = vim.fn.expand("<cword>")
+					if expr == "" then
+						expr = vim.fn.input("Watchpoint variable: ")
+					end
+					if expr == "" then
+						return
+					end
+					session:request("evaluate", {
+						expression = "`watchpoint set variable " .. expr,
+						frameId = session.current_frame and session.current_frame.id or nil,
+						context = "repl",
+					}, function(err, resp)
+						if err then
+							vim.notify("Watchpoint failed: " .. tostring(err.message or err), vim.log.levels.ERROR)
+						else
+							local msg = (resp and resp.result and resp.result ~= "")
+									and resp.result
+								or ("Watchpoint set on " .. expr)
+							vim.notify(msg, vim.log.levels.INFO)
+						end
+					end)
+				end,
+				desc = "Watchpoint Under Cursor",
+			},
+			{
 				"<leader>dx",
 				function()
 					require("dap").clear_breakpoints()
