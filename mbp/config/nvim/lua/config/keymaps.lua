@@ -120,3 +120,11 @@ end
 vim.cmd(
 	[[cnoreabbrev <expr> ctest getcmdtype() == ":" && getcmdline() == "ctest" ? "CMakeRunTest --output-on-failure" : "ctest"]]
 )
+
+-- Kill AudioComponentRegistrar (interactive terminal for sudo PTY)
+vim.api.nvim_create_user_command("KillAudioComponentRegistrar", function()
+	vim.cmd("botright 10split | terminal sudo killall -9 AudioComponentRegistrar")
+	vim.cmd("startinsert")
+end, { desc = "Kill AudioComponentRegistrar with sudo" })
+
+vim.cmd([[cnoreabbrev <expr> kau getcmdtype() == ":" && getcmdline() == "kau" ? "KillAudioComponentRegistrar" : "kau"]])
