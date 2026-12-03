@@ -289,6 +289,8 @@ After `gd`: use `gb` / `gB` (or `Ctrl+o` / `Ctrl+i`) to step back/forward in the
 | `:grmain` | `:G rebase main` |
 | `:grest <args>` | `:G restore <args>` |
 | `:grestH` | `:G reset --hard @{u}` |
+| `:gdif` | `:G diff` |
+| `:gdifup` | `:G diff @{upstream}..HEAD` |
 
 ### Debugging / LLDB (`plugins/dap.lua`: `codelldb`, Apple `lldb-dap`, `debugpy`)
 

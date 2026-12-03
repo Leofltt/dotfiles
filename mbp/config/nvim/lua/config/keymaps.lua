@@ -104,6 +104,8 @@ for lhs, rhs in pairs({
 	grest = "G restore",
 	grestH = "G reset --hard @{u}",
 	gamen = "G commit --amend",
+	gdif = "G diff",
+	gdifup = "G diff @{upstream}..HEAD",
 }) do
 	vim.cmd(
 		string.format(
