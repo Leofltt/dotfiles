@@ -11,11 +11,6 @@
       path: mbp/config/ghostty/config
       force: true
 
-    # Continue config file
-    ~/.continue/config.yaml:
-      path: mbp/continue/config.yaml # Source path relative to repo root
-      if: '[ "$(uname)" = "Darwin" ]'  # Link on macOS 
-
     # --- Shell/Terminal Configurations ---
 
     # Tmux config file (shared)

@@ -43,6 +43,13 @@
           "reasoning": true,
           "contextWindow": 65536,
           "maxTokens": 8192
+        },
+        {
+          "id": "inkling-2-mini-pi",
+          "name": "Inkling 2 Mini (pi-adapted)",
+          "reasoning": true,
+          "contextWindow": 65536,
+          "maxTokens": 8192
         }
       ]
     }
