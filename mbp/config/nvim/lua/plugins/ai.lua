@@ -71,14 +71,14 @@ return {
           inkling = function()
             return require("codecompanion.adapters").extend("openai_compatible", {
               name = "inkling",
-              formatted_name = "Inkling 2 Mini (MoE)",
+              formatted_name = "Inkling 2 Mini (pi-adapted)",
               env = {
                 url = "http://127.0.0.1:8088",
                 api_key = "none",
                 chat_url = "/v1/chat/completions",
               },
               schema = {
-                model = { default = "inkling-2-mini" },
+                model = { default = "inkling-2-mini-pi" },
                 num_ctx = { default = 65536 },
               },
             })

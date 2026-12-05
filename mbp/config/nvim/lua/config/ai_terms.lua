@@ -1,9 +1,8 @@
--- Persistent zero-plugin CLI agent side splits (Antigravity, Pi, OpenCode)
+-- Persistent zero-plugin CLI agent side splits (Antigravity, Pi)
 
 local agents = {
   agy = { lhs = "<leader>ag", cmd = "agy", desc = "Toggle Antigravity (agy)", mention_prefix = "@" },
   pi = { lhs = "<leader>ap", cmd = "pi", desc = "Toggle Pi agent", mention_prefix = "@" },
-  opencode = { lhs = "<leader>ao", cmd = "opencode", desc = "Toggle OpenCode", mention_prefix = "@" },
 }
 
 local state = {}

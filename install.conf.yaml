@@ -59,11 +59,6 @@
       path: mbp/models/presets.ini
       if: '[ "$(uname)" = "Darwin" ]'
 
-    # OpenCode config
-    ~/.config/opencode/opencode.jsonc:
-      path: mbp/config/opencode/opencode.jsonc
-      if: '[ "$(uname)" = "Darwin" ]'
-
     # Pi agent models config
     ~/.pi/agent/models.json:
       path: mbp/pi/agent/models.json
