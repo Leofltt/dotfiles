@@ -17,6 +17,43 @@ return {
         return "LSP:" .. table.concat(names, ",")
       end
 
+      local function cmake_status()
+        local cmake = package.loaded["cmake-tools"]
+        if not cmake or not cmake.is_cmake_project() then
+          return ""
+        end
+
+        local build_type = cmake.get_build_type()
+        if not build_type or build_type == "" then
+          build_type = (cmake.get_configure_preset and cmake.get_configure_preset()) or "?"
+        end
+
+        local target = cmake.get_build_target()
+        local target_str
+        if type(target) == "table" then
+          target_str = table.concat(target, ",")
+        else
+          target_str = target
+        end
+        if not target_str or target_str == "" then
+          target_str = "all"
+        end
+
+        local dir = cmake.get_build_directory()
+        local dir_str = ""
+        if type(dir) == "table" then
+          dir_str = dir.filename or ""
+        elseif type(dir) == "string" then
+          dir_str = dir
+        end
+        if dir_str ~= "" then
+          dir_str = vim.fn.fnamemodify(dir_str, ":.")
+          return string.format("CMake[%s | %s | %s]", build_type, target_str, dir_str)
+        end
+
+        return string.format("CMake[%s | %s]", build_type, target_str)
+      end
+
       return {
         options = {
           theme = "auto",
@@ -28,7 +65,7 @@ return {
           lualine_a = { "mode" },
           lualine_b = { "branch", "diff", "diagnostics" },
           lualine_c = { { "filename", path = 1 } },
-          lualine_x = { lsp_clients, "encoding", "filetype" },
+          lualine_x = { cmake_status, lsp_clients, "encoding", "filetype" },
           lualine_y = { "progress" },
           lualine_z = { "location" },
         },
