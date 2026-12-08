@@ -187,6 +187,7 @@ Switches buffers inside the focused window while keeping `NvimTree`, AI sidebars
 | `Space f b`   | Find open buffers                           |
 | `Space f o`   | Find old/recent files                       |
 | `Space f d`   | Search diagnostics                          |
+| `Space f m`   | Find marks                                  |
 | `Space f h`   | Help tags                                   |
 | `Space g s`   | Git status                                  |
 | `Space g b`   | Git branches (checkout / create / delete / rebase / merge) |
@@ -222,7 +223,7 @@ After `gd`: use `gb` / `gB` (or `Ctrl+o` / `Ctrl+i`) to step back/forward in the
 | `gr`              | Normal        | Find References across project (Telescope) |
 | `K`               | Normal        | Show Hover Documentation                   |
 | `Space k`         | Normal        | Show Signature Help                        |
-| `Space d s`       | Normal        | Search Document Symbols (Telescope)        |
+| `Space f S`       | Normal        | Search Document Symbols (Telescope)        |
 | `Space w s`       | Normal        | Search Workspace Symbols (Telescope)       |
 | `Space r n`       | Normal        | Rename Symbol across project (run `:wa` to save all modified buffers) |
 | `Space c a`       | Normal/Visual | Code Actions                               |
@@ -310,11 +311,13 @@ Inside `dapui` panels: `Enter` jumps to stack frame/breakpoint, `o` expands, `e`
 | `Space d x`          | Clear all breakpoints                       |
 | `Space d e`          | Eval expression under cursor / Visual selection (press again to focus float) |
 | `Space d w`          | Add word under cursor to Watches            |
-| `Space d r`          | Toggle DAP/LLDB REPL (run `bt`, `p`, etc.)  |
+| `Space d R`          | Toggle DAP/LLDB REPL (run `bt`, `p`, etc.)  |
 | `Space d u`          | Toggle DAP UI                               |
 | `Space d l`          | Run Last debug configuration                |
 | `Space d n`          | New debug session (`:DapNew` — includes `"Attach to application (codelldb)"` filtered to `/Applications`) |
 | `Space d t`          | Terminate debug session                     |
+| `Space d s` / `Space d v` / `Space d p` / `Space d r` | Jump to DAP Stacks / Variables (Scopes) / Breakpoints / REPL (floats if closed) |
+| `Space d f s` / `Space d f v` / `Space d f p` / `Space d f r` | Open DAP Stacks / Variables / Breakpoints / REPL in floating window |
 
 ### Testing: `neotest` (`plugins/test.lua`)
 

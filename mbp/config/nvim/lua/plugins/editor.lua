@@ -45,6 +45,7 @@ return {
       map("n", "<leader>gb", builtin.git_branches, { desc = "Git Branches" })
       map("n", "<leader>gc", builtin.git_commits, { desc = "Git Commits" })
       map("n", "<leader>fd", builtin.diagnostics, { desc = "Diagnostics" })
+      map("n", "<leader>fm", builtin.marks, { desc = "Find Marks" })
     end,
   },
 

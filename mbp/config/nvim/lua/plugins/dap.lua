@@ -91,7 +91,7 @@ return {
 				desc = "Conditional Breakpoint",
 			},
 			{
-				"<leader>dr",
+				"<leader>dR",
 				function()
 					require("dap").repl.toggle()
 				end,
@@ -210,6 +210,62 @@ return {
 				desc = "Logpoint",
 			},
 			{ "<leader>dn", "<Cmd>DapNew<CR>", desc = "New Debug Session" },
+			{
+				"<leader>ds",
+				function()
+					local dui = require("dapui")
+					local stacks_id = vim.fn.bufwinid("Dap Stacks")
+					if stacks_id == -1 then
+						dui.float_element("stacks", { enter = true })
+					else
+						vim.api.nvim_set_current_win(stacks_id)
+					end
+				end,
+				desc = "Jump to stacks",
+			},
+			{
+				"<leader>dv",
+				function()
+					local dui = require("dapui")
+					local scopes_id = vim.fn.bufwinid("Dap Scopes")
+					if scopes_id == -1 then
+						dui.float_element("scopes", { enter = true })
+					else
+						vim.api.nvim_set_current_win(scopes_id)
+					end
+				end,
+				desc = "Jump to variables",
+			},
+			{
+				"<leader>dp",
+				function()
+					local dui = require("dapui")
+					local breakpoints_id = vim.fn.bufwinid("Dap Breakpoints")
+					if breakpoints_id == -1 then
+						dui.float_element("breakpoints", { enter = true })
+					else
+						vim.api.nvim_set_current_win(breakpoints_id)
+					end
+				end,
+				desc = "Jump to breakpoints",
+			},
+			{
+				"<leader>dr",
+				function()
+					local dui = require("dapui")
+					local repl_id = vim.fn.bufwinid("\\[dap-repl")
+					if repl_id == -1 then
+						dui.float_element("repl", { enter = true })
+					else
+						vim.api.nvim_set_current_win(repl_id)
+					end
+				end,
+				desc = "Jump to repl",
+			},
+			{ "<leader>dfs", function() require("dapui").float_element("stacks", { enter = true }) end, desc = "Open stacks in floating window" },
+			{ "<leader>dfv", function() require("dapui").float_element("scopes", { enter = true }) end, desc = "Open variables in floating window" },
+			{ "<leader>dfp", function() require("dapui").float_element("breakpoints", { enter = true }) end, desc = "Open breakpoints in floating window" },
+			{ "<leader>dfr", function() require("dapui").float_element("repl", { enter = true }) end, desc = "Open repl in floating window" },
 		},
 		config = function()
 			local dap = require("dap")

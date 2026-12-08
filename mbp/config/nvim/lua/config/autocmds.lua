@@ -166,7 +166,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
     end, bopts("Toggle inlay hints"))
 
-    map("n", "<leader>ds", function()
+    map("n", "<leader>fS", function()
       local ok, builtin = pcall(require, "telescope.builtin")
       if ok then
         builtin.lsp_document_symbols()
@@ -179,5 +179,20 @@ vim.api.nvim_create_autocmd("LspAttach", {
         builtin.lsp_dynamic_workspace_symbols()
       end
     end, bopts("Workspace symbols"))
+  end,
+})
+
+-- Ensure normal file buffers always show line numbers even when split from NvimTree or terminal windows
+vim.api.nvim_create_autocmd("BufWinEnter", {
+  group = vim.api.nvim_create_augroup("UserRestoreLineNumbers", { clear = true }),
+  callback = function(ev)
+    if vim.bo[ev.buf].buftype ~= "" then
+      return
+    end
+    local win = vim.api.nvim_get_current_win()
+    if vim.api.nvim_win_get_config(win).relative == "" then
+      vim.wo[win].number = true
+      vim.wo[win].relativenumber = true
+    end
   end,
 })
