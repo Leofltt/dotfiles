@@ -196,3 +196,34 @@ vim.api.nvim_create_autocmd("BufWinEnter", {
     end
   end,
 })
+
+-- Insert command output at cursor (:Fig / :fig, :Jasc / :jasc)
+local function insert_cmd_output(cmd)
+  local res = vim.system(cmd, { text = true }):wait()
+  if res.code ~= 0 then
+    vim.notify((res.stderr and res.stderr ~= "" and res.stderr) or (cmd[1] .. " failed"), vim.log.levels.ERROR)
+    return
+  end
+  local lines = vim.split(res.stdout or "", "\n", { plain = true })
+  if lines[#lines] == "" then
+    table.remove(lines)
+  end
+  vim.api.nvim_put(lines, "l", true, true)
+end
+
+vim.api.nvim_create_user_command("Fig", function(opts)
+  insert_cmd_output({ "figlet", "-w", "80", opts.args })
+end, { nargs = "+", desc = "Insert figlet ASCII banner at cursor" })
+
+vim.api.nvim_create_user_command("Jasc", function(opts)
+  local path = opts.args
+  local first, last = path:sub(1, 1), path:sub(-1)
+  if #path >= 2 and ((first == "'" and last == "'") or (first == '"' and last == '"')) then
+    path = path:sub(2, -2)
+  end
+  path = vim.fn.expand(path)
+  insert_cmd_output({ "jp2a", "--width=80", "--height=40", path })
+end, { nargs = 1, complete = "file", desc = "Insert jp2a ASCII art at cursor" })
+
+vim.cmd([[cnoreabbrev <expr> fig (getcmdtype() == ':' && getcmdline() ==# 'fig') ? 'Fig' : 'fig']])
+vim.cmd([[cnoreabbrev <expr> jasc (getcmdtype() == ':' && getcmdline() ==# 'jasc') ? 'Jasc' : 'jasc']])
