@@ -318,6 +318,10 @@ call s:HL("NvimTreeGitMergeIcon",   s:red,         "NONE")
 call s:HL("NvimTreeGitDirtyIcon",   s:yellow,      "NONE")
 call s:HL("NvimTreeGitRenamedIcon", s:yellow,      "NONE")
 
+call s:HL("NotificationInfo",    s:light_gray2, s:float_bg)
+call s:HL("NotificationWarning", s:yellow,      s:float_bg)
+call s:HL("NotificationError",   s:red,         s:float_bg)
+
 call s:HL("NeotestPassed",  s:muted_green, "NONE")
 call s:HL("NeotestFailed",  s:red,         "NONE")
 call s:HL("NeotestRunning", s:yellow,      "NONE")

@@ -295,7 +295,7 @@ After `gd`: use `gb` / `gB` (or `Ctrl+o` / `Ctrl+i`) to step back/forward in the
 
 ### Debugging / LLDB (`plugins/dap.lua`: `codelldb`, Apple `lldb-dap`, `debugpy`)
 
-Inside `dapui` panels: `Enter` jumps to stack frame/breakpoint, `o` expands, `e` edits value/watch, `d` deletes watch/breakpoint, `t` toggles breakpoint. The UI stays open on exit so you can read Console/REPL output — close with `Space d u`.
+Inside `dapui` panels: `Enter` jumps to stack frame/breakpoint, `o` expands, `e` edits value/watch, `d` deletes watch/breakpoint, `t` toggles breakpoint. The UI stays open on exit so you can read Console/REPL output — close with `Space d u u`.
 
 | Key                  | Action                                      |
 | :------------------- | :------------------------------------------ |
@@ -312,7 +312,12 @@ Inside `dapui` panels: `Enter` jumps to stack frame/breakpoint, `o` expands, `e`
 | `Space d e`          | Eval expression under cursor / Visual selection (press again to focus float) |
 | `Space d w`          | Add word under cursor to Watches            |
 | `Space d R`          | Toggle DAP/LLDB REPL (run `bt`, `p`, etc.)  |
-| `Space d u`          | Toggle DAP UI                               |
+| `Space d u u`        | Toggle All DAP UI                           |
+| `Space d u l`        | Toggle DAP UI Left (Variables/Stacks/Breakpoints/Watches) |
+| `Space d u b`        | Toggle DAP UI Bottom (REPL + Console)       |
+| `Space d u r`        | Toggle DAP UI REPL                          |
+| `Space d u c`        | Toggle DAP UI Console                       |
+| `Space d u R`        | Reset DAP UI Layout                         |
 | `Space d l`          | Run Last debug configuration                |
 | `Space d n`          | New debug session (`:DapNew` — includes `"Attach to application (codelldb)"` filtered to `/Applications`) |
 | `Space d t`          | Terminate debug session                     |

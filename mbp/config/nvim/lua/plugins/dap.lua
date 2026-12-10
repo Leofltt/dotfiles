@@ -112,11 +112,63 @@ return {
 				desc = "Terminate",
 			},
 			{
-				"<leader>du",
+				"<leader>duu",
 				function()
-					require("dapui").toggle()
+					local dapui = require("dapui")
+					local any_open = false
+					for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+						if vim.api.nvim_win_get_config(win).relative == "" then
+							local ft = vim.bo[vim.api.nvim_win_get_buf(win)].filetype
+							if ft:match("^dapui_") or ft == "dap-repl" then
+								any_open = true
+								break
+							end
+						end
+					end
+					if any_open then
+						dapui.close()
+					else
+						dapui.open()
+					end
 				end,
-				desc = "Toggle DAP UI",
+				desc = "Toggle All DAP UI",
+			},
+			{
+				"<leader>dul",
+				function()
+					require("dapui").toggle({ layout = 1 })
+				end,
+				desc = "Toggle DAP UI Left (Variables/Stacks/Breakpoints/Watches)",
+			},
+			{
+				"<leader>dub",
+				function()
+					local dapui = require("dapui")
+					dapui.toggle({ layout = 2 })
+					dapui.toggle({ layout = 3 })
+				end,
+				desc = "Toggle DAP UI Bottom (REPL + Console)",
+			},
+			{
+				"<leader>dur",
+				function()
+					require("dapui").toggle({ layout = 2 })
+				end,
+				desc = "Toggle DAP UI REPL",
+			},
+			{
+				"<leader>duc",
+				function()
+					require("dapui").toggle({ layout = 3 })
+				end,
+				desc = "Toggle DAP UI Console",
+			},
+			{
+				"<leader>duR",
+				function()
+					require("dapui").open({ reset = true })
+				end,
+				desc = "Reset DAP UI Layout",
 			},
 			{
 				"<leader>de",
@@ -272,6 +324,32 @@ return {
 			local dapui = require("dapui")
 
 			dapui.setup({
+				layouts = {
+					{
+						elements = {
+							{ id = "scopes", size = 0.25 },
+							{ id = "breakpoints", size = 0.25 },
+							{ id = "stacks", size = 0.25 },
+							{ id = "watches", size = 0.25 },
+						},
+						position = "left",
+						size = 40,
+					},
+					{
+						elements = {
+							{ id = "repl", size = 1 },
+						},
+						position = "bottom",
+						size = 10,
+					},
+					{
+						elements = {
+							{ id = "console", size = 1 },
+						},
+						position = "bottom",
+						size = 10,
+					},
+				},
 				element_mappings = {
 					stacks = {
 						open = "<CR>",

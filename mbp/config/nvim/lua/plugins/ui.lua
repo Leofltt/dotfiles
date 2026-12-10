@@ -197,6 +197,8 @@ return {
         { "<leader>b", group = "Buffers" },
         { "<leader>c", group = "Code / CMake" },
         { "<leader>d", group = "Debug / Diagnostics" },
+        { "<leader>df", group = "DAP Float" },
+        { "<leader>du", group = "DAP UI" },
         { "<leader>f", group = "Find" },
         { "<leader>g", group = "Git" },
         { "<leader>h", group = "Git Hunks" },
