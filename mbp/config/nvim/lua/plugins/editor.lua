@@ -45,6 +45,12 @@ return {
       map("n", "<leader>gb", builtin.git_branches, { desc = "Git Branches" })
       map("n", "<leader>gc", builtin.git_commits, { desc = "Git Commits" })
       map("n", "<leader>fd", builtin.diagnostics, { desc = "Diagnostics" })
+      map("n", "<leader>fe", function()
+        builtin.diagnostics({ severity = vim.diagnostic.severity.ERROR })
+      end, { desc = "Diagnostics: Errors (Workspace)" })
+      map("n", "<leader>fw", function()
+        builtin.diagnostics({ severity = vim.diagnostic.severity.WARN })
+      end, { desc = "Diagnostics: Warnings (Workspace)" })
       map("n", "<leader>fm", builtin.marks, { desc = "Find Marks" })
     end,
   },

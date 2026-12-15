@@ -9,6 +9,9 @@ map("n", "<leader>ww", ":w<CR>", vim.tbl_extend("force", gopts, { desc = "Write 
 map("n", "<leader><space>", ":nohlsearch<CR>", vim.tbl_extend("force", gopts, { desc = "Clear search highlight" }))
 map("n", "gb", "<C-o>", vim.tbl_extend("force", gopts, { desc = "Go back (jump list)" }))
 map("n", "gB", "<C-i>", vim.tbl_extend("force", gopts, { desc = "Go forward (jump list)" }))
+map("n", "Qq", function()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, vim.tbl_extend("force", gopts, { desc = "Clear all multicursors" }))
 
 -- macOS Command shortcuts (GUI / extended-key terminals)
 map("n", "<D-a>", "ggVG", { noremap = true, desc = "Select All" })

@@ -101,5 +101,24 @@ return {
       vim.g.tabby_keybinding_accept = "<C-y>"
       vim.g.tabby_keybinding_trigger_or_dismiss = "<C-\\>"
     end,
+    config = function()
+      -- Workaround for Neovim 0.13+: make_position_params requires position_encoding
+      local nvim_lsp = require("tabby.lsp.nvim_lsp")
+      nvim_lsp.request_inline_completion = function(params)
+        local client = vim.lsp.get_clients({ name = "tabby" })[1]
+        if client == nil then
+          return 0
+        end
+        local inline_completion_params = vim.lsp.util.make_position_params(0, client.offset_encoding or "utf-16")
+        inline_completion_params.context = {
+          triggerKind = params.trigger_kind,
+        }
+        local request_id
+        _, request_id = client:request("textDocument/inlineCompletion", inline_completion_params, function(_, result)
+          vim.fn["tabby#lsp#nvim_lsp#CallInlineCompletionCallback"](request_id, result)
+        end)
+        return request_id
+      end
+    end,
   },
 }
