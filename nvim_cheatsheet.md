@@ -31,6 +31,17 @@
 | `zt`      | Put the current line at the top of screen   |
 | `zb`      | Put the current line at the bottom of screen|
 
+### Fast Jumping (`flash.nvim`)
+
+| Key / Motion | Mode | Action |
+| :--- | :--- | :--- |
+| `s` | Normal / Visual / Operator | Flash jump — type characters, then press the target label |
+| `S` | Normal / Visual / Operator | Flash Treesitter — jump to / select a syntax node |
+| `r` | Operator-pending (e.g., `yr`, `dr`) | Remote Flash — perform an operator on a remote target without moving the cursor |
+| `R` | Operator / Visual | Treesitter Search — search & select a Treesitter node |
+| `Ctrl+s` | Command-line (`/` or `?` search) | Toggle Flash labels in regular search |
+| `f` / `F` / `t` / `T` | Normal / Visual / Operator | Enhanced with Flash multi-line jump & labels |
+
 ### Editing & Commenting (`Comment.nvim`)
 
 | Key       | Action                                        |
@@ -43,8 +54,8 @@
 | `O`       | Open a new line *above* and enter Insert mode |
 | `r{char}` | Replace character under cursor with `{char}`  |
 | `R`       | Enter Replace mode                            |
-| `s`       | Delete character under cursor, enter Insert mode |
-| `S`       | Delete current line, enter Insert mode        |
+| `s`       | *(Remapped to `flash.nvim` jump — use `cl` to delete char & enter Insert mode)* |
+| `S`       | *(Remapped to `flash.nvim` Treesitter — use `cc` to delete line & enter Insert mode)* |
 | `cw`      | Change word (delete word, enter Insert mode)  |
 | `caw`     | Change Around Word (incl. space)              |
 | `ciw`     | Change Inside Word                            |
@@ -78,7 +89,7 @@
 | `<`       | Un-indent selected text                       |
 | `d` or `x`| Delete selected text                          |
 | `y`       | Yank (copy) selected text                     |
-| `c` or `s`| Change selected text (delete, enter Insert)   |
+| `c`       | Change selected text (delete, enter Insert) *(Note: `s` triggers Flash)* |
 | `~`       | Switch case of selected text                  |
 
 ### Searching
