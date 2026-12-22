@@ -11,11 +11,21 @@
       path: mbp/config/ghostty/config
       force: true
 
+    # Ghostty theme file (generated from palette.lua)
+    ~/.config/ghostty/themes/leofltt-monoish:
+      path: mbp/config/ghostty/themes/leofltt-monoish
+      force: true
+
     # --- Shell/Terminal Configurations ---
 
     # Tmux config file (shared)
     ~/.tmux.conf:
       path: mbp/tmux.conf
+
+    # Tmux theme file (generated from palette.lua)
+    ~/.tmux-theme.conf:
+      path: mbp/tmux-theme.conf
+      force: true
 
     # Zsh config file (macOS)
     ~/.zshrc:
@@ -45,11 +55,6 @@
     ~/.aerospace.toml:
       path: mbp/aerospace.toml
       force: true
-      if:  '[ "$(uname)" = "Darwin" ] '
-
-    # Sketchybar
-    ~/.config/sketchybar:
-      path: mbp/config/sketchybar
       if:  '[ "$(uname)" = "Darwin" ] '
 
     # --- Local LLM / Agent Configurations ---
