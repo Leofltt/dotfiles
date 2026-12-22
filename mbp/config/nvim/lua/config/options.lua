@@ -10,6 +10,7 @@ vim.g.loaded_netrwPlugin = 1
 -- Disable unused language providers
 vim.g.loaded_perl_provider = 0
 vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
 
 -- GUI font
 vim.o.guifont = "JetBrainsMono Nerd Font Mono"

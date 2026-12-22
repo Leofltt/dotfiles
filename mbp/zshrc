@@ -14,6 +14,9 @@ PROMPT='%{%F{#c0c0c0}%}%n@%m:%~%# %{%f%}'
 
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# Increase open file descriptor limit for Neovim / LSP
+ulimit -n 8192
+
 # AUTOJUMP
 [[ -s /Users/leofltt/.autojump/etc/profile.d/autojump.sh ]] && source /Users/leofltt/.autojump/etc/profile.d/autojump.sh
 autoload -U compinit && compinit -u
@@ -72,8 +75,6 @@ export PATH="/opt/homebrew/opt/python@3.10/bin:$PATH"
 
 export PATH="$HOME/.npm-global/bin:$PATH"
 
-#alias python3 = /opt/homebrew/opt/python@3.10/bin/python3.10
-
 export PATH="/opt/homebrew/opt/conan@1/bin:$PATH"
 
 export CONAN_PYTHON_EXECUTABLE="$(which python3.10)"
@@ -108,9 +109,6 @@ if [ -f '/Users/leofltt/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/l
 
 # dirEnv
 eval "$(direnv hook zsh)"
-
-# Added by Windsurf
-export PATH="/Users/leofltt/.codeium/windsurf/bin:$PATH"
 
 # disable cursor blinking
 echo -e '\e[?12l'
