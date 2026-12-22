@@ -11,9 +11,17 @@
       path: mbp/config/ghostty/config
       force: true
 
-    # Ghostty theme file (generated from palette.lua)
+    # Ghostty theme files (generated from palette*.lua)
     ~/.config/ghostty/themes/leofltt-monoish:
       path: mbp/config/ghostty/themes/leofltt-monoish
+      force: true
+
+    ~/.config/ghostty/themes/leofltt-neuromancer:
+      path: mbp/config/ghostty/themes/leofltt-neuromancer
+      force: true
+
+    ~/.config/ghostty/themes/leofltt-neuroish:
+      path: mbp/config/ghostty/themes/leofltt-neuroish
       force: true
 
     # --- Shell/Terminal Configurations ---
@@ -116,5 +124,9 @@
 
 
 - shell:
+    - command: 'command -v lua >/dev/null 2>&1 && lua scripts/generate-theme.lua || true'
+      description: Generate Ghostty and tmux themes from palette
+    - command: 'command -v tmux >/dev/null 2>&1 && tmux list-sessions >/dev/null 2>&1 && tmux source-file ~/.tmux.conf || true'
+      description: Reload tmux config (if running)
     - command: '[ "$(uname)" = "Darwin" ] && command -v aerospace >/dev/null 2>&1 && aerospace reload-config || true'
       description: Reload AeroSpace config (if running)

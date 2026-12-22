@@ -36,7 +36,7 @@ cursor-style = block
 cursor-style-blink = false                        
 
 # Colors
-theme = leofltt-monoish
+theme = leofltt-neuroish
 selection-invert-fg-bg = true                           
 
 # Mouse & selection behavior

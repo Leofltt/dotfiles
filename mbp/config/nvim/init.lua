@@ -9,7 +9,7 @@ require("config.autocmds")
 require("config.ai_terms")
 require("config.lazy")
 
-local ok, _ = pcall(vim.cmd.colorscheme, "leofltt-monoish")
+local ok, _ = pcall(vim.cmd.colorscheme, "leofltt-neuroish")
 if not ok then
-  vim.notify("Colorscheme 'leofltt-monoish' not found.", vim.log.levels.WARN)
+  vim.notify("Colorscheme 'leofltt-neuroish' not found.", vim.log.levels.WARN)
 end
