@@ -275,5 +275,19 @@ return {
       default_mappings = true,
       signs = true,
     },
+    keys = {
+      {
+        "<leader>dm",
+        function()
+          vim.cmd("delmarks a-zA-Z")
+          local ok, marks = pcall(require, "marks")
+          if ok and marks.refresh then
+            marks.refresh(true)
+          end
+          vim.notify("Deleted all marks (a-z, A-Z)")
+        end,
+        desc = "Delete All Marks",
+      },
+    },
   },
 }

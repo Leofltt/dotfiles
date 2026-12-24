@@ -285,6 +285,20 @@ return {
 	},
 
 	{
+		"akinsho/git-conflict.nvim",
+		version = "*",
+		event = "BufReadPre",
+		opts = {
+			default_mappings = true,
+			default_commands = true,
+			disable_diagnostics = false,
+		},
+		keys = {
+			{ "<leader>gx", "<cmd>GitConflictListQf<cr>", desc = "List Git Conflicts" },
+		},
+	},
+
+	{
 		"RedEye-Developers/starfall.nvim",
 		cmd = { "StarfallStart", "StarfallStop", "StarfallToggle" },
 		opts = {

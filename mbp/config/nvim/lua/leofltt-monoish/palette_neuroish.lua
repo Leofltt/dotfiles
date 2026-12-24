@@ -18,9 +18,9 @@ local c = {
   light_gray1         = "#C0C0C0",
   cool_silver         = "#C6C8D6",
   silver_lavender     = "#B4AACB",
-  light_gray2         = "#DCDCDC",
+  light_gray2         = "#D2D4DC",
   off_white           = "#EAEAEA",
-  white               = "#FFFFFF",
+  white               = "#ECEEF2",
 
   -- Soft pastel amethyst / lilac (from monoish)
   dusky_plum          = "#8A7FA8",
@@ -36,6 +36,7 @@ local c = {
   muted_blue          = "#7A91B0",
   slate_blue          = "#859BB8",
   steel_blue          = "#8FA6C4",
+  silver_orchid       = "#B6AED1",
   cool_mist           = "#AEBBC2",
 
   -- Softened weathered ambers / ochre (from neuromancer)
@@ -62,21 +63,21 @@ local c = {
 
 M.colors = c
 
--- Semantic syntax roles: monoish pastel base + steel-blue & soft-amber hints
+-- Semantic syntax roles: 60-30-10 neutral base + 3 non-overlapping accents (amethyst, steel blue, soft amber)
 M.syntax = {
   variable         = c.light_gray2,
-  variable_builtin = c.rosy_lavender,
+  variable_builtin = c.cool_silver,
   parameter        = c.cool_silver,
   member           = c.light_gray1,
   func             = c.smoky_amethyst,
   func_call        = c.silver_lavender,
-  func_builtin     = c.dusky_plum,
+  func_builtin     = c.cool_silver,
   macro            = c.warm_stone,
   type             = c.steel_blue,
   type_builtin     = c.muted_blue,
   module           = c.slate_blue,
   keyword          = c.heather_mist,
-  operator         = c.muted_lavender,
+  operator         = c.dim_silver,
   constant         = c.soft_amber,
   string           = c.cool_mist,
   number           = c.soft_ochre,

@@ -143,25 +143,9 @@ return {
 			{
 				"<leader>dub",
 				function()
-					local dapui = require("dapui")
-					dapui.toggle({ layout = 2 })
-					dapui.toggle({ layout = 3 })
-				end,
-				desc = "Toggle DAP UI Bottom (REPL + Console)",
-			},
-			{
-				"<leader>dur",
-				function()
 					require("dapui").toggle({ layout = 2 })
 				end,
-				desc = "Toggle DAP UI REPL",
-			},
-			{
-				"<leader>duc",
-				function()
-					require("dapui").toggle({ layout = 3 })
-				end,
-				desc = "Toggle DAP UI Console",
+				desc = "Toggle DAP UI Bottom (REPL + Console)",
 			},
 			{
 				"<leader>duR",
@@ -337,14 +321,8 @@ return {
 					},
 					{
 						elements = {
-							{ id = "repl", size = 1 },
-						},
-						position = "bottom",
-						size = 10,
-					},
-					{
-						elements = {
-							{ id = "console", size = 1 },
+							{ id = "repl", size = 0.5 },
+							{ id = "console", size = 0.5 },
 						},
 						position = "bottom",
 						size = 10,
@@ -363,10 +341,10 @@ return {
 			})
 
 			dap.listeners.before.attach.dapui_config = function()
-				dapui.open()
+				dapui.open({ layout = 2 })
 			end
 			dap.listeners.before.launch.dapui_config = function()
-				dapui.open()
+				dapui.open({ layout = 2 })
 			end
 
 			-- Resolve Apple Xcode's native lldb-dap on macOS

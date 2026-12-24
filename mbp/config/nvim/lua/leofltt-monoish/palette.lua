@@ -17,9 +17,10 @@ local c = {
   dim_silver            = "#8F929E",
   light_gray1           = "#C0C0C0",
   cool_silver           = "#C6C8D6",
-  light_gray2           = "#DCDCDC",
+  silver_lavender       = "#B4AACB",
+  light_gray2           = "#D2D4DC",
   off_white             = "#EAEAEA",
-  white                 = "#FFFFFF",
+  white                 = "#ECEEF2",
 
   -- Muted Accent Colors (Greys / Blues / Purples)
   red                   = "#CC5555",
@@ -64,21 +65,21 @@ local c = {
 
 M.colors = c
 
--- Semantic syntax roles
+-- Semantic syntax roles: 60-30-10 neutral base with soft pastel amethyst accents
 M.syntax = {
   variable         = c.light_gray2,
-  variable_builtin = c.rosy_lavender,
+  variable_builtin = c.cool_silver,
   parameter        = c.cool_silver,
   member           = c.light_gray1,
   func             = c.smoky_amethyst,
-  func_call        = c.muted_wisteria,
-  func_builtin     = c.dusky_plum,
+  func_call        = c.silver_lavender,
+  func_builtin     = c.cool_silver,
   macro            = c.warm_stone,
   type             = c.wisteria_orchid,
   type_builtin     = c.muted_wisteria_orchid,
   module           = c.rosy_lavender,
   keyword          = c.heather_mist,
-  operator         = c.muted_lavender,
+  operator         = c.dim_silver,
   constant         = c.lavender_dream,
   string           = c.cool_mist,
   number           = c.dusty_lilac,

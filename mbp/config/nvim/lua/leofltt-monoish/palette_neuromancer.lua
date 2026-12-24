@@ -17,9 +17,9 @@ local c = {
   dim_silver        = "#918B94",
   light_concrete    = "#BFBCB8",
   cool_silver       = "#C8C5CE",
-  paper             = "#DFDDD8",
+  paper             = "#D6D4CF",
   off_white         = "#EAE8E3",
-  white             = "#FFFFFF",
+  white             = "#EEEDE9",
 
   -- Neuromancer cover: glass steel blues
   muted_blue        = "#6B829E",
@@ -54,21 +54,21 @@ local c = {
 
 M.colors = c
 
--- Semantic syntax roles (concrete base, steel blue glass, amber/ochre stone, restrained plum/magenta)
+-- Semantic syntax roles: 60-30-10 concrete base + steel blue glass, amber/ochre stone, restrained plum/magenta
 M.syntax = {
   variable         = c.paper,
-  variable_builtin = c.muted_rose,
+  variable_builtin = c.cool_silver,
   parameter        = c.cool_silver,
   member           = c.light_concrete,
   func             = c.orchid,
   func_call        = c.cool_silver,
-  func_builtin     = c.dusky_plum,
+  func_builtin     = c.cool_silver,
   macro            = c.warm_stone,
   type             = c.steel_blue,
   type_builtin     = c.muted_blue,
   module           = c.slate_blue,
   keyword          = c.berry_plum,
-  operator         = c.muted_plum,
+  operator         = c.dim_silver,
   constant         = c.amber,
   string           = c.glass_mist,
   number           = c.ochre,

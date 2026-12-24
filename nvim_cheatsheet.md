@@ -326,8 +326,6 @@ Inside `dapui` panels: `Enter` jumps to stack frame/breakpoint, `o` expands, `e`
 | `Space d u u`        | Toggle All DAP UI                           |
 | `Space d u l`        | Toggle DAP UI Left (Variables/Stacks/Breakpoints/Watches) |
 | `Space d u b`        | Toggle DAP UI Bottom (REPL + Console)       |
-| `Space d u r`        | Toggle DAP UI REPL                          |
-| `Space d u c`        | Toggle DAP UI Console                       |
 | `Space d u R`        | Reset DAP UI Layout                         |
 | `Space d l`          | Run Last debug configuration                |
 | `Space d n`          | New debug session (`:DapNew` — includes `"Attach to application (codelldb)"` filtered to `/Applications`) |

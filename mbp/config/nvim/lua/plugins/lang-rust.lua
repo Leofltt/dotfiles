@@ -24,7 +24,17 @@ return {
               local function map(lhs, rhs, desc)
                 vim.keymap.set("n", lhs, rhs, { buffer = bufnr, silent = true, desc = desc })
               end
+              local function cargo_term(cmd)
+                vim.cmd("botright 15split | terminal " .. cmd)
+              end
               map("<leader>rr", "<cmd>RustLsp runnables<cr>", "Rust runnables")
+              map("<leader>rR", "<cmd>RustLsp! runnables<cr>", "Rust re-run last runnable")
+              map("<leader>rt", "<cmd>RustLsp testables<cr>", "Rust testables")
+              map("<leader>rT", "<cmd>RustLsp! testables<cr>", "Rust re-run last testable")
+              map("<leader>rx", function() cargo_term("cargo run") end, "Cargo run")
+              map("<leader>ra", function() cargo_term("cargo test") end, "Cargo test (all)")
+              map("<leader>rb", function() cargo_term("cargo build") end, "Cargo build")
+              map("<leader>rl", function() cargo_term("cargo clippy") end, "Cargo clippy")
               map("<leader>rd", "<cmd>RustLsp debuggables<cr>", "Rust debuggables (LLDB)")
               map("<leader>re", "<cmd>RustLsp expandMacro<cr>", "Rust expand macro")
               map("<leader>rc", "<cmd>RustLsp openCargo<cr>", "Open Cargo.toml")
