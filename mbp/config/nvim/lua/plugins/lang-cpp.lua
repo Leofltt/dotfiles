@@ -19,6 +19,13 @@ return {
     opts = {
       cmake_generate_options = { "-DCMAKE_EXPORT_COMPILE_COMMANDS=1", "-G", "Ninja" },
       cmake_soft_link_compile_commands = true,
+      cmake_executor = {
+        default_opts = {
+          quickfix = {
+            size = 20,
+          },
+        },
+      },
       cmake_dap_configuration = {
         name = "cpp",
         type = "codelldb",

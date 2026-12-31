@@ -430,7 +430,10 @@ CLI agents (`agy`, `pi`) open in a persistent right-hand terminal split and auto
 | Key           | Mode          | Action                               |
 | :------------ | :------------ | :----------------------------------- |
 | `Space a g`   | Normal        | Toggle Antigravity (`agy`) side split |
+| `Space a G`   | Normal        | Toggle Antigravity (`agy`) floating window |
 | `Space a p`   | Normal        | Toggle `pi` agent side split         |
+| `Space a P`   | Normal        | Toggle `pi` agent floating window    |
+| `Enter`       | AI Term (Normal) | Jump to file path under cursor in code window |
 | `Space a s`   | Normal/Visual | Send file path (or `file:L1-L2`) to active AI CLI |
 | `Space a a`   | Normal/Visual | AI Actions palette                   |
 | `Space a c`   | Normal/Visual | Toggle AI Chat                       |

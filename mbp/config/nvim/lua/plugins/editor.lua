@@ -44,6 +44,57 @@ return {
       map("n", "<leader>gs", builtin.git_status, { desc = "Git Status" })
       map("n", "<leader>gb", builtin.git_branches, { desc = "Git Branches" })
       map("n", "<leader>gc", builtin.git_commits, { desc = "Git Commits" })
+      map("n", "<leader>gh", builtin.git_bcommits, { desc = "Git File History" })
+      map("n", "<leader>gl", function()
+        local pickers = require("telescope.pickers")
+        local finders = require("telescope.finders")
+        local conf = require("telescope.config").values
+        local previewers = require("telescope.previewers")
+        local actions = require("telescope.actions")
+        local action_state = require("telescope.actions.state")
+
+        pickers
+          .new({}, {
+            prompt_title = "Git Graph",
+            finder = finders.new_oneshot_job(
+              { "git", "log", "--all", "--graph", "--decorate", "--oneline", "--color=never" },
+              {
+                entry_maker = function(line)
+                  local sha = line:match("^[%s|%*/\\_%-]+([0-9a-f]+)")
+                  return {
+                    value = sha,
+                    display = line,
+                    ordinal = line,
+                  }
+                end,
+              }
+            ),
+            sorter = conf.generic_sorter({}),
+            previewer = previewers.new_buffer_previewer({
+              title = "Commit Preview",
+              define_preview = function(self, entry)
+                if not entry or not entry.value then
+                  vim.api.nvim_buf_set_lines(self.state.bufnr, 0, -1, false, {})
+                  return
+                end
+                local lines = vim.fn.systemlist({ "git", "show", "--stat", "-p", entry.value })
+                vim.api.nvim_buf_set_lines(self.state.bufnr, 0, -1, false, lines)
+                vim.bo[self.state.bufnr].filetype = "git"
+              end,
+            }),
+            attach_mappings = function(prompt_bufnr)
+              actions.select_default:replace(function()
+                actions.close(prompt_bufnr)
+                local selection = action_state.get_selected_entry()
+                if selection and selection.value then
+                  vim.cmd("Git show " .. selection.value)
+                end
+              end)
+              return true
+            end,
+          })
+          :find()
+      end, { desc = "Git Graph" })
       map("n", "<leader>fd", builtin.diagnostics, { desc = "Diagnostics" })
       map("n", "<leader>fe", function()
         builtin.diagnostics({ severity = vim.diagnostic.severity.ERROR })
