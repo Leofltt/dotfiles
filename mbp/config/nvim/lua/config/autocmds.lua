@@ -139,17 +139,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
       return { buffer = ev.buf, noremap = true, silent = true, desc = desc }
     end
 
-    map("n", "gD", vim.lsp.buf.declaration, bopts("Goto declaration"))
-    map("n", "gd", vim.lsp.buf.definition, bopts("Goto definition"))
+    map("n", "gD", function() vim.lsp.buf.declaration({ loclist = true }) end, bopts("Goto declaration"))
+    map("n", "gd", function() vim.lsp.buf.definition({ loclist = true }) end, bopts("Goto definition"))
     map("n", "K", vim.lsp.buf.hover, bopts("Hover documentation"))
-    map("n", "gi", vim.lsp.buf.implementation, bopts("Goto implementation"))
+    map("n", "gi", function() vim.lsp.buf.implementation({ loclist = true }) end, bopts("Goto implementation"))
     map("n", "<leader>k", vim.lsp.buf.signature_help, bopts("Signature help"))
     map("n", "<leader>wa", vim.lsp.buf.add_workspace_folder, bopts("Add workspace folder"))
     map("n", "<leader>wr", vim.lsp.buf.remove_workspace_folder, bopts("Remove workspace folder"))
     map("n", "<leader>wl", function()
       print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
     end, bopts("List workspace folders"))
-    map("n", "<leader>D", vim.lsp.buf.type_definition, bopts("Goto type definition"))
+    map("n", "<leader>D", function() vim.lsp.buf.type_definition({ loclist = true }) end, bopts("Goto type definition"))
     map("n", "<leader>rn", vim.lsp.buf.rename, bopts("Rename symbol"))
     map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, bopts("Code action"))
     map("n", "<leader>cl", vim.lsp.codelens.run, bopts("Run code lens"))
